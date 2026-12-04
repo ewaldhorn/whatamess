@@ -6,7 +6,7 @@ const (
 	playerSpeed  = 200.0
 	playerMinX   = 0.0
 	playerMaxX   = 770.0
-	playerY      = 530.0
+	playerY      = 540.0
 	playerWidth  = 30.0
 	playerHeight = 60.0
 )
@@ -24,9 +24,11 @@ type Player struct {
 // to dropped movement.
 func (c *Player) Update(dt float64) {
 	var dx float64
+
 	if keys["ArrowLeft"] {
 		dx -= playerSpeed * dt
 	}
+
 	if keys["ArrowRight"] {
 		dx += playerSpeed * dt
 	}
