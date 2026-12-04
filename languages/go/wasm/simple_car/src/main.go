@@ -87,7 +87,7 @@ func main() {
 		last = now
 		if dt > 0.05 {
 			dt = 0.05
-		} // don't jump on tab-switch
+		} // clamp to 0.05 to prevent jarring speed-ups on tab switching etc.
 
 		renderer.ClearScreen()
 
