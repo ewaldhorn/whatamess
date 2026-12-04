@@ -9,7 +9,7 @@ type Updatable interface {
 // ------------------------------------------------------------------------------------------------
 // Drawable indicates this object can be drawn to the canvas
 type Drawable interface {
-	Draw(b *Renderer)
+	Draw(r *Renderer)
 }
 
 // ------------------------------------------------------------------------------------------------
