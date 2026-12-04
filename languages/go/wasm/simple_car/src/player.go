@@ -15,7 +15,7 @@ const (
 // Player has a constant Y so we don't bother tracking it, we just need to know their X position
 // and speed to make this example work.
 type Player struct {
-	X, Speed float64
+	X float64
 }
 
 // ------------------------------------------------------------------------------------------------

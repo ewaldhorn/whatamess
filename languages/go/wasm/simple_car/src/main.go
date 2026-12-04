@@ -32,9 +32,9 @@ func initDocumentAndRenderer() (js.Value, *Renderer) {
 // ------------------------------------------------------------------------------------------------
 // setupGameObjects creates our Player object and then the particles.
 func setupGameObjects() {
-	objects = append(objects, &Player{X: 370, Speed: 200})
+	objects = append(objects, &Player{X: 370 })
 
-	for _ = range particleCount {
+	for range particleCount {
 		objects = append(objects, &Particle{
 			X: rand.Float64() * 800, Y: rand.Float64() * 500,
 		})
