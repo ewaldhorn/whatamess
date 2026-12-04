@@ -1,8 +1,8 @@
 package main
 
 import (
-	"fmt"
 	"math/rand"
+	"strconv"
 	"syscall/js"
 )
 
@@ -146,7 +146,7 @@ func (g *Game) resetBall() {
 	g.ballY = float64(canvasHeight / 2)
 	g.ballDX = ballSpeed * (2*rand.Float64() - 1)
 	g.ballDY = ballSpeed * (2*rand.Float64() - 1)
-	println("Score: %d - %d\n", g.scoreLeft, g.scoreRight) // Log to console
+	println("Score: " + strconv.Itoa(g.scoreLeft) + " - " + strconv.Itoa(g.scoreRight)) // Log to console
 }
 
 func (g *Game) draw() {
@@ -164,6 +164,6 @@ func (g *Game) draw() {
 	// Draw scores
 	g.ctx.Set("font", "30px Arial")
 	g.ctx.Set("textAlign", "center")
-	g.ctx.Call("fillText", fmt.Sprintf("%d", g.scoreLeft), canvasWidth/4, 40)
-	g.ctx.Call("fillText", fmt.Sprintf("%d", g.scoreRight), canvasWidth*3/4, 40)
+	g.ctx.Call("fillText", strconv.Itoa(g.scoreLeft), canvasWidth/4, 40)
+	g.ctx.Call("fillText", strconv.Itoa(g.scoreRight), canvasWidth*3/4, 40)
 }
